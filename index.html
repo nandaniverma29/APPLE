@@ -1,0 +1,1194 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to your Apple ID">
+    <title>Sign In - Apple</title>
+    <style>
+        :root {
+            /* Apple Brand Colors */
+            --apple-blue: #007AFF;
+            --apple-blue-hover: #0056CC;
+            --apple-blue-active: #004499;
+            --apple-gray-light: #f5f5f7;
+            --apple-gray: #86868b;
+            --apple-gray-dark: #1d1d1f;
+            --apple-white: #ffffff;
+            --apple-red: #ff3b30;
+            --apple-green: #30d158;
+            
+            /* Typography */
+            --font-family-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --font-size-xs: 11px;
+            --font-size-sm: 13px;
+            --font-size-base: 17px;
+            --font-size-lg: 19px;
+            --font-size-xl: 21px;
+            --font-size-2xl: 24px;
+            --font-size-3xl: 32px;
+            --font-size-4xl: 40px;
+            --font-weight-regular: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            --line-height-tight: 1.1;
+            --line-height-normal: 1.47;
+
+            /* Spacing */
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --space-48: 48px;
+            --space-64: 64px;
+
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+
+            /* Shadows */
+            --shadow-apple: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-apple-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+            /* Animation */
+            --duration-fast: 0.2s;
+            --duration-normal: 0.3s;
+            --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family-apple);
+            background: linear-gradient(135deg, #f5f5f7 0%, #ffffff 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            color: var(--apple-gray-dark);
+            font-size: var(--font-size-base);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Header */
+        .header {
+            padding: var(--space-24) 0;
+            background-color: var(--apple-white);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 var(--space-24);
+            max-width: 980px;
+        }
+
+        .header__brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .apple-logo {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--apple-gray-dark);
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+
+        /* Main content */
+        .main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-48) var(--space-24);
+            min-height: calc(100vh - 200px);
+        }
+
+        /* Login container */
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .login-card {
+            background-color: var(--apple-white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-48) var(--space-48) var(--space-32);
+            box-shadow: var(--shadow-apple-lg);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        /* Login header */
+        .login-header {
+            text-align: center;
+            margin-bottom: var(--space-48);
+        }
+
+        .login-title {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--apple-gray-dark);
+            margin-bottom: var(--space-12);
+            letter-spacing: -0.02em;
+            line-height: var(--line-height-tight);
+        }
+
+        .login-subtitle {
+            font-size: var(--font-size-base);
+            color: var(--apple-gray);
+            margin: 0;
+            line-height: var(--line-height-normal);
+            font-weight: var(--font-weight-regular);
+        }
+
+        /* Form styles */
+        .login-form {
+            margin-bottom: var(--space-32);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-24);
+        }
+
+        .login-input {
+            width: 100%;
+            padding: var(--space-16) var(--space-20);
+            font-size: var(--font-size-base);
+            border-radius: var(--radius-base);
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            transition: all var(--duration-normal) var(--ease-apple);
+            background-color: var(--apple-white);
+            color: var(--apple-gray-dark);
+            font-family: var(--font-family-apple);
+            font-weight: var(--font-weight-regular);
+            line-height: 1.2;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        .login-input:focus {
+            border-color: var(--apple-blue);
+            box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.16);
+            outline: none;
+        }
+
+        .login-input::placeholder {
+            color: rgba(60, 60, 67, 0.6);
+            opacity: 1;
+        }
+
+        /* Ensure text is visible in input fields */
+        .login-input:not(:placeholder-shown) {
+            color: var(--apple-gray-dark);
+            background-color: var(--apple-white);
+        }
+
+        /* Error message */
+        .error-message {
+            display: none;
+            align-items: flex-start;
+            gap: var(--space-12);
+            padding: var(--space-16) var(--space-20);
+            background-color: rgba(255, 59, 48, 0.1);
+            border: 1px solid rgba(255, 59, 48, 0.2);
+            border-radius: var(--radius-base);
+            color: var(--apple-red);
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--space-24);
+            animation: slideIn var(--duration-normal) var(--ease-apple);
+            line-height: var(--line-height-normal);
+        }
+
+        .error-message.show {
+            display: flex !important;
+        }
+
+        .error-icon {
+            flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Apple-style button */
+        .login-btn {
+            width: 100%;
+            padding: var(--space-16) var(--space-24);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-24);
+            background-color: var(--apple-blue);
+            color: var(--apple-white);
+            border: none;
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-apple);
+            position: relative;
+            overflow: hidden;
+            font-family: var(--font-family-apple);
+            line-height: 1.2;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-btn:hover {
+            background-color: var(--apple-blue-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-apple);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+            background-color: var(--apple-blue-active);
+        }
+
+        .login-btn:disabled,
+        .login-btn.loading {
+            pointer-events: none;
+            opacity: 0.8;
+            background-color: var(--apple-blue);
+            transform: none;
+            cursor: wait;
+        }
+
+        .login-btn.loading {
+            color: transparent;
+        }
+
+        .login-btn.loading::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid transparent;
+            border-top-color: var(--apple-white);
+            border-right-color: var(--apple-white);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Login footer */
+        .login-footer {
+            text-align: center;
+        }
+
+        .forgot-link {
+            font-size: var(--font-size-base);
+            color: var(--apple-blue);
+            text-decoration: none;
+            transition: color var(--duration-fast) var(--ease-apple);
+            font-weight: var(--font-weight-regular);
+        }
+
+        .forgot-link:hover {
+            color: var(--apple-blue-hover);
+            text-decoration: underline;
+        }
+
+        /* Signup section */
+        .signup-section {
+            text-align: center;
+            padding-top: var(--space-32);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .signup-text {
+            font-size: var(--font-size-base);
+            color: var(--apple-gray);
+            margin: 0;
+            line-height: var(--line-height-normal);
+        }
+
+        .signup-link {
+            color: var(--apple-blue);
+            text-decoration: none;
+            transition: color var(--duration-fast) var(--ease-apple);
+            font-weight: var(--font-weight-regular);
+        }
+
+        .signup-link:hover {
+            color: var(--apple-blue-hover);
+            text-decoration: underline;
+        }
+
+        /* Support section */
+        .support-section {
+            margin-top: var(--space-32);
+        }
+
+        .support-card {
+            background-color: rgba(0, 122, 255, 0.04);
+            border: 1px solid rgba(0, 122, 255, 0.12);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-16);
+            transition: all var(--duration-normal) var(--ease-apple);
+        }
+
+        .support-card:hover {
+            background-color: rgba(0, 122, 255, 0.06);
+            border-color: rgba(0, 122, 255, 0.2);
+        }
+
+        .support-icon {
+            flex-shrink: 0;
+            color: var(--apple-blue);
+            margin-top: var(--space-4);
+        }
+
+        .support-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .support-content {
+            flex: 1;
+        }
+
+        .support-text {
+            margin: 0;
+            font-size: var(--font-size-sm);
+            color: var(--apple-gray-dark);
+            line-height: var(--line-height-normal);
+        }
+
+        .support-phone {
+            color: var(--apple-blue);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            transition: all var(--duration-fast) var(--ease-apple);
+            border-radius: var(--radius-sm);
+            padding: var(--space-4) var(--space-8);
+            margin: 0 -4px;
+        }
+
+        .support-phone:hover {
+            color: var(--apple-blue-hover);
+            background-color: rgba(0, 122, 255, 0.1);
+            text-decoration: underline;
+        }
+
+        .support-phone:focus {
+            outline: 2px solid var(--apple-blue);
+            outline-offset: 2px;
+        }
+
+        /* Contact Details Section */
+        .contact-details-section {
+            margin-top: var(--space-64);
+            padding: var(--space-48) 0;
+            background-color: rgba(0, 0, 0, 0.02);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-container {
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 var(--space-24);
+            max-width: 980px;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: var(--space-48);
+        }
+
+        .contact-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--apple-gray-dark);
+            margin-bottom: var(--space-16);
+            letter-spacing: -0.02em;
+            line-height: var(--line-height-tight);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-32);
+            margin-bottom: var(--space-48);
+        }
+
+        .contact-item {
+            background-color: var(--apple-white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            box-shadow: var(--shadow-apple);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all var(--duration-normal) var(--ease-apple);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-16);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-apple-lg);
+        }
+
+        .contact-item-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            color: var(--apple-blue);
+            margin-top: var(--space-4);
+        }
+
+        .contact-item-content {
+            flex: 1;
+        }
+
+        .contact-item-label {
+            font-size: var(--font-size-sm);
+            color: var(--apple-gray);
+            margin-bottom: var(--space-4);
+            font-weight: var(--font-weight-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-item-value {
+            font-size: var(--font-size-base);
+            color: var(--apple-gray-dark);
+            margin: 0;
+            font-weight: var(--font-weight-medium);
+            line-height: var(--line-height-normal);
+        }
+
+        .contact-item-value a {
+            color: var(--apple-blue);
+            text-decoration: none;
+            transition: color var(--duration-fast) var(--ease-apple);
+        }
+
+        .contact-item-value a:hover {
+            color: var(--apple-blue-hover);
+            text-decoration: underline;
+        }
+
+        .contact-item-value a:focus {
+            outline: 2px solid var(--apple-blue);
+            outline-offset: 2px;
+            border-radius: var(--radius-sm);
+        }
+
+        .contact-help-text {
+            background-color: var(--apple-white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-32);
+            box-shadow: var(--shadow-apple);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            text-align: center;
+        }
+
+        .contact-help-text p {
+            margin: 0;
+            font-size: var(--font-size-base);
+            color: var(--apple-gray-dark);
+            line-height: var(--line-height-normal);
+            font-weight: var(--font-weight-regular);
+        }
+
+        /* Error input styling */
+        .login-input.error {
+            border-color: var(--apple-red) !important;
+            box-shadow: 0 0 0 4px rgba(255, 59, 48, 0.16) !important;
+        }
+
+        /* Modal styles for phone popup */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--duration-normal) var(--ease-apple);
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--apple-white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-32);
+            max-width: 400px;
+            width: 90%;
+            box-shadow: var(--shadow-apple-lg);
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform var(--duration-normal) var(--ease-apple);
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--apple-gray-dark);
+            margin-bottom: var(--space-16);
+        }
+
+        .modal-text {
+            font-size: var(--font-size-base);
+            color: var(--apple-gray);
+            margin-bottom: var(--space-32);
+            line-height: var(--line-height-normal);
+        }
+
+        .modal-phone {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-12);
+            background-color: var(--apple-blue);
+            color: var(--apple-white);
+            text-decoration: none;
+            padding: var(--space-16) var(--space-24);
+            border-radius: var(--radius-base);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-base);
+            transition: all var(--duration-normal) var(--ease-apple);
+            margin-bottom: var(--space-16);
+        }
+
+        .modal-phone:hover {
+            background-color: var(--apple-blue-hover);
+            transform: translateY(-1px);
+        }
+
+        .modal-close {
+            background: none;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            color: var(--apple-gray-dark);
+            padding: var(--space-12) var(--space-24);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-apple);
+            font-family: var(--font-family-apple);
+        }
+
+        .modal-close:hover {
+            background-color: var(--apple-gray-light);
+        }
+
+        /* Responsive design */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: var(--space-32) var(--space-24);
+                margin: var(--space-16);
+                border-radius: var(--radius-lg);
+            }
+            
+            .login-title {
+                font-size: var(--font-size-2xl);
+            }
+            
+            .login-subtitle {
+                font-size: var(--font-size-sm);
+            }
+            
+            .main {
+                padding: var(--space-24) var(--space-16);
+                min-height: calc(100vh - 120px);
+            }
+            
+            .apple-logo {
+                font-size: var(--font-size-xl);
+            }
+
+            .support-card {
+                padding: var(--space-16);
+                gap: var(--space-12);
+            }
+
+            .support-text {
+                font-size: var(--font-size-xs);
+            }
+
+            .support-icon svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .container {
+                padding: 0 var(--space-16);
+            }
+
+            .header {
+                padding: var(--space-16) 0;
+            }
+
+            .contact-details-section {
+                padding: var(--space-32) 0;
+                margin-top: var(--space-32);
+            }
+
+            .contact-container {
+                padding: 0 var(--space-16);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-20);
+                margin-bottom: var(--space-32);
+            }
+
+            .contact-item {
+                padding: var(--space-20);
+                gap: var(--space-12);
+            }
+
+            .contact-help-text {
+                padding: var(--space-24);
+            }
+
+            .contact-title {
+                font-size: var(--font-size-xl);
+            }
+
+            .modal-content {
+                padding: var(--space-24);
+                margin: var(--space-16);
+            }
+        }
+
+        /* Focus improvements */
+        .login-input:focus-visible,
+        .login-btn:focus-visible {
+            outline: 2px solid var(--apple-blue);
+            outline-offset: 2px;
+        }
+
+        .login-btn:focus {
+            box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.16);
+        }
+
+        .forgot-link:focus,
+        .signup-link:focus {
+            outline: 2px solid var(--apple-blue);
+            outline-offset: 2px;
+            border-radius: var(--radius-sm);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__brand">
+                <h1 class="apple-logo">Apple</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h2 class="login-title">Sign in to your Apple ID</h2>
+                    <p class="login-subtitle">Use your Apple ID to continue</p>
+                </div>
+
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="email" class="sr-only">Apple ID</label>
+                        <input type="email" id="email" name="email" class="login-input" placeholder="Apple ID" autocomplete="username" required="">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="sr-only">Password</label>
+                        <input type="password" id="password" name="password" class="login-input" placeholder="Password" autocomplete="current-password" required="">
+                    </div>
+
+                    <div class="error-message" id="errorMessage">
+                        <svg class="error-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M8 0C3.58 0 0 3.58 0 8s3.58 8 8 8 8-3.58 8-8S12.42 0 8 0zm1 13H7v-2h2v2zm0-3H7V4h2v6z"></path>
+                        </svg>
+                        <span>Your Apple ID or password is incorrect. Please try again.</span>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        Sign In
+                    </button>
+
+                    <div class="login-footer">
+                        <a href="#" class="forgot-link">Forgot Apple ID or password?</a>
+                    </div>
+                </form>
+
+                <div class="signup-section">
+                    <p class="signup-text">
+                        Don't have an Apple ID? 
+                        <a href="#" class="signup-link">Create yours now</a>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="support-section">
+                <div class="support-card">
+                    <div class="support-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.2c.27-.27.35-.67.24-1.02C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM19 12h2c0-4.97-4.03-9-9-9v2c3.87 0 7 3.13 7 7zm-4 0h2c0-2.76-2.24-5-5-5v2c1.66 0 3 1.34 3 3z"></path>
+                        </svg>
+                    </div>
+                    <div class="support-content">
+                        <p class="support-text">
+                            If you can't log in to your Apple account, kindly contact on 
+                            <a href="tel:+1(808)897-5047" class="support-phone">+1(808)897-5047</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Contact Details Section -->
+    <section class="contact-details-section">
+        <div class="contact-container">
+            <div class="contact-header">
+                <h2 class="contact-title">Need Help with Your Apple ID?</h2>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.2c.27-.27.35-.67.24-1.02C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM19 12h2c0-4.97-4.03-9-9-9v2c3.87 0 7 3.13 7 7zm-4 0h2c0-2.76-2.24-5-5-5v2c1.66 0 3 1.34 3 3z"></path>
+                        </svg>
+                    </div>
+                    <div class="contact-item-content">
+                        <div class="contact-item-label">Phone</div>
+                        <p class="contact-item-value">
+                            <a href="tel:+1(808)897-5047">+1(808)897-5047</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path>
+                        </svg>
+                    </div>
+                    <div class="contact-item-content">
+                        <div class="contact-item-label">Email</div>
+                        <p class="contact-item-value">
+                            <a href="mailto:support@apple.com">support@apple.com</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"></path>
+                        </svg>
+                    </div>
+                    <div class="contact-item-content">
+                        <div class="contact-item-label">Hours</div>
+                        <p class="contact-item-value">Monday - Friday, 8:00 AM - 8:00 PM EST</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path>
+                        </svg>
+                    </div>
+                    <div class="contact-item-content">
+                        <div class="contact-item-label">Website</div>
+                        <p class="contact-item-value">
+                            <a href="https://www.apple.com/support" target="_blank">www.apple.com/support</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-help-text">
+                <p>For immediate assistance with your Apple ID, account security, or password reset, please contact our support team using any of the methods above.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for support popup -->
+    <div class="modal" id="supportModal">
+        <div class="modal-content">
+            <h3 class="modal-title">Apple ID Support</h3>
+            <p class="modal-text">Need help with your Apple ID? Contact our support team for assistance.</p>
+            <a href="tel:+1(808)897-5047" class="modal-phone">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.2c.27-.27.35-.67.24-1.02C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"></path>
+                </svg>
+                Call +1(808)897-5047
+            </a>
+            <button class="modal-close" id="modalClose">Close</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+            
+            // Application state
+            var isLoading = false;
+            var currentErrorIndex = 0;
+            
+            // Error messages for rotation
+            var errorMessages = [
+                'Your Apple ID or password is incorrect. Please try again.',
+                'you have chage your password 20 min. ago',
+                'Account temporarily locked. Please try again later.',
+                'Please verify your identity.'
+            ];
+            
+            // DOM elements (will be set after DOM loads)
+            var elements = {
+                form: null,
+                emailInput: null,
+                passwordInput: null,
+                submitBtn: null,
+                errorMessage: null,
+                supportModal: null,
+                modalClose: null
+            };
+            
+            // Initialize DOM elements
+            function initializeElements() {
+                elements.form = document.getElementById('loginForm');
+                elements.emailInput = document.getElementById('email');
+                elements.passwordInput = document.getElementById('password');
+                elements.submitBtn = document.getElementById('loginBtn');
+                elements.errorMessage = document.getElementById('errorMessage');
+                elements.supportModal = document.getElementById('supportModal');
+                elements.modalClose = document.getElementById('modalClose');
+                
+                console.log('Elements initialized:', {
+                    form: !!elements.form,
+                    emailInput: !!elements.emailInput,
+                    passwordInput: !!elements.passwordInput,
+                    submitBtn: !!elements.submitBtn,
+                    errorMessage: !!elements.errorMessage,
+                    supportModal: !!elements.supportModal,
+                    modalClose: !!elements.modalClose
+                });
+            }
+            
+            // Show support modal
+            function showModal() {
+                if (elements.supportModal) {
+                    elements.supportModal.classList.add('show');
+                    console.log('Support modal shown');
+                }
+            }
+
+            // Hide support modal
+            function hideModal() {
+                if (elements.supportModal) {
+                    elements.supportModal.classList.remove('show');
+                    console.log('Support modal hidden');
+                }
+            }
+            
+            // Show error message
+            function showError(message) {
+                if (!elements.errorMessage) return;
+                
+                var errorSpan = elements.errorMessage.querySelector('span');
+                if (errorSpan) {
+                    errorSpan.textContent = message;
+                }
+                
+                elements.errorMessage.classList.add('show');
+                elements.errorMessage.style.display = 'flex';
+                
+                // Add error styling to inputs
+                if (elements.emailInput) {
+                    elements.emailInput.classList.add('error');
+                }
+                if (elements.passwordInput) {
+                    elements.passwordInput.classList.add('error');
+                }
+                
+                console.log('Error shown:', message);
+                
+                // Show modal after error is shown
+                setTimeout(function() {
+                    showModal();
+                }, 500);
+            }
+            
+            // Hide error message
+            function hideError() {
+                if (elements.errorMessage) {
+                    elements.errorMessage.classList.remove('show');
+                    elements.errorMessage.style.display = 'none';
+                }
+                
+                // Remove error styling
+                if (elements.emailInput) {
+                    elements.emailInput.classList.remove('error');
+                }
+                if (elements.passwordInput) {
+                    elements.passwordInput.classList.remove('error');
+                }
+            }
+            
+            // Show loading state
+            function showLoading() {
+                isLoading = true;
+                if (elements.submitBtn) {
+                    elements.submitBtn.classList.add('loading');
+                    elements.submitBtn.disabled = true;
+                    elements.submitBtn.textContent = 'Signing In...';
+                }
+                console.log('Loading state shown');
+            }
+            
+            // Hide loading state
+            function hideLoading() {
+                isLoading = false;
+                if (elements.submitBtn) {
+                    elements.submitBtn.classList.remove('loading');
+                    elements.submitBtn.disabled = false;
+                    elements.submitBtn.textContent = 'Sign In';
+                }
+                console.log('Loading state hidden');
+            }
+            
+            // Handle form submission
+            function handleSubmit(e) {
+                e.preventDefault();
+                
+                if (isLoading) {
+                    console.log('Already loading, ignoring submission');
+                    return false;
+                }
+                
+                console.log('Form submitted');
+                
+                // Get form values
+                var email = elements.emailInput ? elements.emailInput.value.trim() : '';
+                var password = elements.passwordInput ? elements.passwordInput.value.trim() : '';
+                
+                console.log('Form data:', {
+                    email: email ? 'present' : 'empty',
+                    password: password ? 'present' : 'empty'
+                });
+                
+                // Basic validation
+                if (!email || !password) {
+                    showError('Please enter both Apple ID and password.');
+                    return false;
+                }
+                
+                // Clear any existing errors
+                hideError();
+                hideModal();
+                
+                // Show loading state immediately
+                showLoading();
+                
+                // Simulate authentication with 1.5 second delay
+                setTimeout(function() {
+                    console.log('Simulated auth complete, showing error');
+                    
+                    // Hide loading
+                    hideLoading();
+                    
+                    // Show rotating error message
+                    showError(errorMessages[currentErrorIndex]);
+                    currentErrorIndex = (currentErrorIndex + 1) % errorMessages.length;
+                    
+                    // Clear password field
+                    if (elements.passwordInput) {
+                        elements.passwordInput.value = '';
+                    }
+                    
+                    // Focus back to email field
+                    setTimeout(function() {
+                        if (elements.emailInput) {
+                            elements.emailInput.focus();
+                        }
+                    }, 100);
+                    
+                }, 1500);
+                
+                return false;
+            }
+            
+            // Handle input changes to hide errors
+            function handleInputChange() {
+                hideError();
+            }
+            
+            // Handle Enter key in email field
+            function handleEmailKeyPress(e) {
+                if (e.key === 'Enter' || e.keyCode === 13) {
+                    if (elements.passwordInput) {
+                        elements.passwordInput.focus();
+                    }
+                    e.preventDefault();
+                }
+            }
+            
+            // Handle Enter key in password field
+            function handlePasswordKeyPress(e) {
+                if (e.key === 'Enter' || e.keyCode === 13) {
+                    handleSubmit(e);
+                }
+            }
+            
+            // Bind events
+            function bindEvents() {
+                if (elements.form) {
+                    elements.form.addEventListener('submit', handleSubmit);
+                    console.log('Form submit event bound');
+                }
+                
+                if (elements.emailInput) {
+                    elements.emailInput.addEventListener('input', handleInputChange);
+                    elements.emailInput.addEventListener('keypress', handleEmailKeyPress);
+                    console.log('Email input events bound');
+                }
+                
+                if (elements.passwordInput) {
+                    elements.passwordInput.addEventListener('input', handleInputChange);
+                    elements.passwordInput.addEventListener('keypress', handlePasswordKeyPress);
+                    console.log('Password input events bound');
+                }
+
+                // Modal close events
+                if (elements.modalClose) {
+                    elements.modalClose.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        hideModal();
+                        return false;
+                    });
+                }
+
+                if (elements.supportModal) {
+                    elements.supportModal.addEventListener('click', function(e) {
+                        if (e.target === elements.supportModal) {
+                            hideModal();
+                        }
+                    });
+                }
+
+                // Escape key to close modal
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' || e.keyCode === 27) {
+                        hideModal();
+                    }
+                });
+                
+                // Prevent default link behavior
+                var forgotLink = document.querySelector('.forgot-link');
+                if (forgotLink) {
+                    forgotLink.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        console.log('Forgot link clicked');
+                        return false;
+                    });
+                }
+                
+                var signupLink = document.querySelector('.signup-link');
+                if (signupLink) {
+                    signupLink.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        console.log('Signup link clicked');
+                        return false;
+                    });
+                }
+            }
+            
+            // Initialize application
+            function init() {
+                console.log('Initializing Apple login application...');
+                
+                initializeElements();
+                
+                // Check if required elements exist
+                if (!elements.form || !elements.emailInput || !elements.passwordInput || !elements.submitBtn) {
+                    console.error('Critical elements missing!');
+                    return;
+                }
+                
+                bindEvents();
+                hideError(); // Ensure error is hidden initially
+                hideModal(); // Ensure modal is hidden initially
+                
+                console.log('Apple login application initialized successfully');
+            }
+            
+            // Initialize when DOM is ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+            
+            console.log('Apple login script loaded');
+        })();
+    </script>
+
+</body></html>
